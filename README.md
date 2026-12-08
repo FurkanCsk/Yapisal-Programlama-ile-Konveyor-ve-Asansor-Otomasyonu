@@ -130,27 +130,52 @@ Bu proje, **Siemens TIA Portal (S7-1200)** ve **Factory I/O** kullanılarak geli
 
 #### Network 1 — Asansör Genel Start
 - **Açıklama:** `%I0.0` (`"Start But"`) sinyali ile `%M10.1` (`"Asansör Start Mem"`) hafıza bitini `SET` eder.
-- **Görsel:** ![FC2 - Network 1](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 1](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%201.png)
 
 #### Network 2 — Asansör Konveyörünü Çalıştırma
 - **Açıklama:** `%M10.1` aktifken `%I1.1` (`"Asan. Gir. Sensörü"`) NC kontağı ve `%I1.2` (`"Asan. Çık. Sensörü"`) üzerinden `%Q0.7` (`"Asan. Konveyör İleri"`) çıkışını çalıştırır ve mühürler; çıkış aktifleştiğinde `%M10.3` (`"Acil Stop Mem"`) bitini `RESET` eder.
-- **Görsel:** ![FC2 - Network 2](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 2](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%202.png)
 
 #### Network 3 — Asansör Yukarı
 - **Açıklama:** `%M10.1` aktifken `%I1.2` (`"Asan. Çık. Sensörü"`) NC kontağı ve `"Timer 1".Q` NC kontağı üzerinden `%Q1.1` (`"Asansör Yukarı"`) çıkışını çalıştırır ve mühürler; eşzamanlı olarak `%M12.3` (`"Asansör Yukarı Mem"`) bitini `SET` eder.
-- **Görsel:** ![FC2 - Network 3](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 3](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%203.png)
 
 #### Network 4 — Asansör Yukarı Çıktığında 3 Saniye Bekleme
 - **Açıklama:** `%M10.1`, `%I1.2` ve `%M12.3` (`"Asansör Yukarı Mem"`) aktif olduğunda `TON` (`%DB2`, `"Timer 1"`, `T#3S`) zamanlayıcıyı başlatarak 3 saniyelik bekleme süresini sayar.
-- **Görsel:** ![FC2 - Network 4](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 4](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%204.png)
 
 #### Network 5 — Asansör Aşağı
 - **Açıklama:** `%M10.1`, `%M12.3` (`"Asansör Yukarı Mem"`) ve `"Timer 1".Q` aktif olduğunda `%Q1.2` (`"Asansör Aşağı"`) çıkışını çalıştırır.
-- **Görsel:** ![FC2 - Network 5](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 5](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%205.png)
 
 #### Network 6 — Asansör Yukarıda Hafızasını Resetleme
 - **Açıklama:** `%M10.1` ve `%Q1.2` (`"Asansör Aşağı"`) aktifken `TON` (`%DB4`, `"Timer 3"`, `T#10S`) sayar; süre dolduğunda `%M12.3` (`"Asansör Yukarı Mem"`) bitini `RESET` eder ve `TP` (`%DB5`, `"Timer 4"`, `T#5S`) darbe zamanlayıcısını tetikler.
-- **Görsel:** ![FC2 - Network 6](BURAYA_GITHUB_GORSEL_LINKINI_YAPISTIR)
+- **Görsel:** ![FC2 - Network 6](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%206.png)
 
 #### Network 7 — Sistemin Çalışmasını Kaldığı Yerden Devam Ettirme
-- **Açıklama:** `%M10.1` aktifken `"Timer 4".Q` yükselen kenarında (`P`, `%M11.7`) `%M12.1` (`"Sil. Kon. 1 Mem"`) bitini `RESET` eder; `"Timer 4".ET >= T#3S` olduğunda `"Veriler"."Kasadaki Ürün Sayısı"` değişkenine `MOVE` ile `1` yazar ve `"Timer 4".ET >= T#5S` olduğunda `%
+- **Açıklama:** `%M10.1` aktifken `"Timer 4".Q` yükselen kenarında (`P`, `%M11.7`) `%M12.1` (`"Sil. Kon. 1 Mem"`) bitini `RESET` eder; `"Timer 4".ET >= T#3S` olduğunda `"Veriler"."Kasadaki Ürün Sayısı"` değişkenine `MOVE` ile `1` yazar ve `"Timer 4".ET >= T#5S` olduğunda `%M12.2` (`"Trans. Kon. Mem"`) bitini `RESET` eder.
+- **Görsel:** ![FC2 - Network 7](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Asans%C3%B6r%207.png)
+
+---
+
+### 4. Resetleme (`FC3`)
+
+#### Network 1 — Sistemi En Başa Döndürme
+- **Açıklama:** `%I0.2` (`"Reset But"`) aktif olduğunda `%M10.2` (`"Sistem Stop Mem"`) hafıza bitini `RESET` eder ve `MOVE` bloğu ile `"Veriler"."Toplam Ürün Sayısı"` değişkenine `1` değerini aktarır.
+- **Görsel:** ![FC3 - Network 1](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Resetleme.png)
+
+---
+
+### 5. Acil Stop (`FC4`)
+
+#### Network 1 — Acil Stopa Basıldığında Sistemi Durdurma
+- **Açıklama:** Simülasyon NC kontak mantığına göre `%I0.1` (`"Acil Stop But"`) aktif olduğunda `%M10.0` (`"Sistem Start Mem"`) ve `%M10.1` (`"Asansör Start Mem"`) hafıza bitlerini `RESET` eder, `%M10.3` (`"Acil Stop Mem"`) bitini `SET` eder.
+- **Görsel:** ![FC4 - Network 1](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Acil%20Stop.png)
+
+---
+
+## Çalıştırma ve Test Adımları
+1. TIA Portal projesini açın ve `PLC_1` donanım/tag yapılandırmasını kontrol edin.
+2. Programı derleyin (**Compile**) ve **PLCSIM** (veya fiziksel S7-1200) üzerine yükleyin.
+3. **Factory I/O** sahnesini açıp Driver ayarlarından PLC bağlantısını kurun.
+4. Start butonu (`%I0.0`) ile sistemi başlatarak konveyör akışını, asansör çevrimini, acil stop (`%I0.1`) ve reset (`%I0.2`) fonksiyonlarını test edin.
