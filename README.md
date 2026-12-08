@@ -16,7 +16,7 @@ Bu proje, **Siemens TIA Portal (S7-1200)** ve **Factory I/O** kullanılarak geli
 - **Bant Konveyör Hattı ve Sensörler:** Ürünler giriş hattından ilerleyerek sensörler üzerinden algılanır, sayılır ve transfer bölümüne aktarılır.
 - **Transfer Bölgesi:** Ürünler döner/transfer konveyör ünitesi aracılığıyla yönlendirilir ve silindirli konveyör üzerinden asansör girişine taşınır.
 - **Dikey Asansör Kulesi:** Asansör girişine gelen ürünler asansör konveyörü ile platforma alınır, yukarı seviyeye kaldırılır, bekleme süresinin ardından aşağı inerek çevrimi tamamlar.
-- **Sahne Görseli:** `![Factory I/O Sahne Yapısı](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Factory%20IO.png)`
+- **Sahne Görseli:** `![https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Factory%20IO.png](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/Factory%20IO.png)`
 
 ---
 
