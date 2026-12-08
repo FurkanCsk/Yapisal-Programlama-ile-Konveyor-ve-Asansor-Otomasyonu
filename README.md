@@ -27,26 +27,31 @@ Bu proje, **Siemens TIA Portal (S7-1200)** ve **Factory I/O** kullanılarak geli
 #### Network 1 — Factory I/O / PLC Arayüz Çağrısı (`FC9000`)
 - **Açıklama:** Factory I/O ile S7-1200 arasındaki haberleşme/arayüz fonksiyonunu (`%FC9000` `"MHJ-PLC-Lab-Function-S71200"`) her tarama çevriminde (scan cycle) çalıştırır.
 - **Görsel:**
+
   ![Main OB1 - Network 1](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/main1.png)
 
 #### Network 2 — Sürücü ve Konveyörler Fonksiyonu (`FC1`)
 - **Açıklama:** Konveyörler, sürücü hareketi, ürün sayma ve asansör giriş transferi mantığını içeren `%FC1` (`"Sürücü ve Konveyörler"`) bloğunu çağırır.
 - **Görsel:**
+
   ![Main OB1 - Network 2](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/main2.png)
 
 #### Network 3 — Asansör Fonksiyonu (`FC2`)
 - **Açıklama:** Asansör konveyörü, yukarı/aşağı hareket, bekleme süreleri ve çevrim devam/sıfırlama mantığını içeren `%FC2` (`"Asansör"`) bloğunu çağırır.
 - **Görsel:**
+  
   ![Main OB1 - Network 3](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/main3.png)
 
 #### Network 4 — Resetleme Fonksiyonu Çağrısı (`FC3`)
 - **Açıklama:** `%I0.1` (`"Acil Stop But"`) NO kontak koşulu üzerinden `%FC3` (`"Resetleme"`) fonksiyonunu çağırır.
 - **Görsel:**
+
   ![Main OB1 - Network 4](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/main4.png)
 
 #### Network 5 — Acil Stop Fonksiyonu Çağrısı (`FC4`)
 - **Açıklama:** Simülasyon mantığına göre `%I0.1` (`"Acil Stop But"`) NC kontak üzerinden `%FC4` (`"Acil Stop"`) fonksiyonunu çağırır.
 - **Görsel:**
+
   ![Main OB1 - Network 5](https://github.com/FurkanCsk/Yapisal-Programlama-ile-Konveyor-ve-Asansor-Otomasyonu/blob/main/main5.png)
 
 ---
